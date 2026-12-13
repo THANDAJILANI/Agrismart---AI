@@ -8,7 +8,6 @@ from slowapi.errors import RateLimitExceeded
 from slowapi.middleware import SlowAPIMiddleware
 from slowapi.util import get_remote_address
 
-from app.config import get_settings
 from app.database import close_mongo_connection, connect_to_mongo, mongo_manager
 from app.routes import activities, auth, farms, ml_routes, services_routes
 from ml.crop_recommendation.predict import load_crop_model
@@ -36,7 +35,6 @@ async def lifespan(app: FastAPI):
     close_mongo_connection()
 
 
-settings = get_settings()
 limiter = Limiter(key_func=get_remote_address, default_limits=["120/minute"])
 
 app = FastAPI(
@@ -49,13 +47,15 @@ app.state.limiter = limiter
 app.add_exception_handler(RateLimitExceeded, _rate_limit_exceeded_handler)
 app.add_middleware(SlowAPIMiddleware)
 
-origins = [o.strip() for o in settings.FRONTEND_URL.split(",") if o.strip()]
-if "http://localhost:5173" not in origins:
-    origins.append("http://localhost:5173")
+allowed_origins = [
+    "http://localhost:5173",
+    "https://agrismart-ai-frontend.vercel.app",
+    "https://agrismart-ai-frontend-51by0nevo-thandajilani.vercel.app",
+]
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=origins,
+    allow_origins=allowed_origins,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
