@@ -28,6 +28,10 @@ def validate_and_preprocess_image(image_bytes: bytes) -> Tuple[np.ndarray, dict]
             f"Image resolution ({width}x{height}) is too low. Upload at least a 64x64 leaf image."
         )
 
+    # Bound working resolution to limit peak RAM spikes on high-megapixel phone photos
+    if max(width, height) > 800:
+        pil_img.thumbnail((800, 800), Image.Resampling.BILINEAR)
+
     rgb_full = np.array(pil_img)
     gray = cv2.cvtColor(rgb_full, cv2.COLOR_RGB2GRAY)
     blur_score = float(cv2.Laplacian(gray, cv2.CV_64F).var())

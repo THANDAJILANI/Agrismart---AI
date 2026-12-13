@@ -55,6 +55,37 @@ def test_disease_prediction_on_real_leaf_and_invalid_image():
         pass
 
 
+def test_onnx_and_pytorch_disease_prediction_parity():
+    import numpy as np
+    import onnxruntime as ort
+    import torch
+    import torch.nn as nn
+    from torchvision import models
+    from ml.disease_detection.predict import CLASS_MAPPING_PATH, ONNX_PATH, PT_PATH, _prepare_nchw_input
+    from ml.disease_detection.preprocessing import validate_and_preprocess_image
+
+    assert ONNX_PATH.exists() and PT_PATH.exists() and CLASS_MAPPING_PATH.exists()
+
+    sample_dir = Path(__file__).resolve().parent.parent / "ml" / "datasets" / "raw" / "plant_disease" / "test"
+    sample_img = next(sample_dir.rglob("*.jpg"))
+    rgb_224, _ = validate_and_preprocess_image(sample_img.read_bytes())
+    x = _prepare_nchw_input(rgb_224)
+
+    ckpt = torch.load(PT_PATH, map_location="cpu", weights_only=False)
+    pt_model = models.mobilenet_v2(weights=None)
+    pt_model.classifier[1] = nn.Linear(pt_model.last_channel, len(ckpt["class_names"]))
+    pt_model.load_state_dict(ckpt["model_state_dict"])
+    pt_model.eval()
+    with torch.inference_mode():
+        pt_logits = pt_model(torch.from_numpy(x)).numpy()
+
+    session = ort.InferenceSession(str(ONNX_PATH), providers=["CPUExecutionProvider"])
+    ort_logits = session.run(["logits"], {"input": x})[0]
+
+    assert np.max(np.abs(pt_logits - ort_logits)) < 1e-4
+    assert int(np.argmax(pt_logits)) == int(np.argmax(ort_logits))
+
+
 def test_soil_analysis_ml_prediction():
     res = predict_soil_health(
         nitrogen=180,

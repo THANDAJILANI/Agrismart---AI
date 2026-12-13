@@ -36,6 +36,7 @@ backend/ml/datasets/processed/
 *.joblib
 *.pkl
 !backend/ml/disease_detection/model/*.pt
+!backend/ml/disease_detection/model/*.onnx
 !backend/ml/disease_detection/model/*.json
 !backend/ml/model_registry/*.joblib
 !backend/ml/model_registry/*.json

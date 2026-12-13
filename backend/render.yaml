@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: agrismart-ai-backend
+    runtime: python
+    plan: free
+    rootDir: AgriSmartAI/backend
+    buildCommand: pip install --no-cache-dir -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT --workers 1
+    healthCheckPath: /api/health
+    envVars:
+      - key: WEB_CONCURRENCY
+        value: "1"
+      - key: OMP_NUM_THREADS
+        value: "1"
+      - key: MKL_NUM_THREADS
+        value: "1"
+      - key: OPENBLAS_NUM_THREADS
+        value: "1"
+      - key: ENVIRONMENT
+        value: production

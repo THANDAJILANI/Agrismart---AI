@@ -375,6 +375,13 @@ def train_disease_model(dataset_dir: Path, epochs: int = 8, batch_size: int = 32
             "trained_at": datetime.now(timezone.utc).isoformat(),
         },
     )
+    try:
+        from ml.disease_detection.export_onnx import export_to_onnx
+
+        onnx_info = export_to_onnx()
+        print("Exported ONNX inference artifact:", json.dumps(onnx_info, indent=2))
+    except ImportError:
+        print("Skipping ONNX export (install 'onnx' to export low-memory ONNX inference model).")
     print("Saved trained plant disease model:", json.dumps(metrics, indent=2))
 
 

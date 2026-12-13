@@ -1,0 +1,10 @@
+# Training, evaluation, dataset download, and test dependencies (install locally, NOT on Render)
+-r requirements.txt
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch>=2.5.0
+torchvision>=0.20.0
+onnx>=1.17.0
+xgboost>=2.1.0
+kagglehub>=0.3.6
+transformers>=4.47.0
+pytest==8.3.4

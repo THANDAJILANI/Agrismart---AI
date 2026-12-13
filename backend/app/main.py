@@ -1,3 +1,4 @@
+import gc
 import logging
 from contextlib import asynccontextmanager
 from fastapi import FastAPI, Request
@@ -30,6 +31,7 @@ async def lifespan(app: FastAPI):
     load_crop_model()
     load_yield_model()
     load_irrigation_model()
+    gc.collect()
     logger.info("ML Model Registry Status: %s", get_registry_status())
     yield
     close_mongo_connection()

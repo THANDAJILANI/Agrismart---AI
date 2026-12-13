@@ -9,11 +9,14 @@ REGISTRY_DIR.mkdir(parents=True, exist_ok=True)
 DATASETS_DIR.mkdir(parents=True, exist_ok=True)
 
 EXPECTED_ARTIFACTS = {
-    "disease_detection": ML_ROOT / "disease_detection" / "model" / "disease_mobilenetv2.pt",
-    "soil_analysis": REGISTRY_DIR / "soil_analysis_model.joblib",
-    "crop_recommendation": REGISTRY_DIR / "crop_recommendation_model.joblib",
-    "yield_prediction": REGISTRY_DIR / "yield_prediction_model.joblib",
-    "irrigation": REGISTRY_DIR / "irrigation_model.joblib",
+    "disease_detection": [
+        ML_ROOT / "disease_detection" / "model" / "disease_mobilenetv2.onnx",
+        ML_ROOT / "disease_detection" / "model" / "disease_mobilenetv2.pt",
+    ],
+    "soil_analysis": [REGISTRY_DIR / "soil_analysis_model.joblib"],
+    "crop_recommendation": [REGISTRY_DIR / "crop_recommendation_model.joblib"],
+    "yield_prediction": [REGISTRY_DIR / "yield_prediction_model.joblib"],
+    "irrigation": [REGISTRY_DIR / "irrigation_model.joblib"],
 }
 
 
@@ -38,15 +41,16 @@ def load_model_metadata(module_name: str) -> Optional[Dict[str, Any]]:
 
 def get_registry_status() -> Dict[str, Any]:
     status_map: Dict[str, Any] = {}
-    for mod, artifact_path in EXPECTED_ARTIFACTS.items():
+    for mod, candidate_paths in EXPECTED_ARTIFACTS.items():
         meta = load_model_metadata(mod)
-        artifact_exists = artifact_path.exists() and artifact_path.stat().st_size > 0
+        found_path = next((p for p in candidate_paths if p.exists() and p.stat().st_size > 0), None)
+        artifact_exists = found_path is not None
         if meta is None or not artifact_exists:
             status_map[mod] = {
                 "loaded": False,
                 "status": "not_trained",
                 "artifact_exists": artifact_exists,
-                "artifact_path": str(artifact_path),
+                "artifact_path": str(candidate_paths[0]),
                 "message": f"Model artifact for '{mod}' not found. Run ml/{mod}/train.py to train on real dataset.",
             }
         else:
@@ -54,7 +58,7 @@ def get_registry_status() -> Dict[str, Any]:
                 "loaded": True,
                 "status": "ready",
                 "artifact_exists": True,
-                "artifact_path": str(artifact_path),
+                "artifact_path": str(found_path),
                 "version": meta.get("version"),
                 "algorithm": meta.get("algorithm"),
                 "dataset": meta.get("dataset"),

@@ -1,0 +1,6 @@
+# Optional CPU-only PyTorch runtime configuration (no CUDA, cuDNN, NCCL, or Triton)
+# Note: ONNX Runtime in requirements.txt is strongly recommended for Render's 512 MB RAM tier.
+-r requirements.txt
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch>=2.5.0
+torchvision>=0.20.0
