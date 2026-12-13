@@ -1,0 +1,16 @@
+{
+  "version": "v1.0-202612130637",
+  "algorithm": "RandomForestRegressor (Scikit-learn)",
+  "dataset": "India Crop Yield Dataset (crop_yield.csv)",
+  "model_path": "C:\\Users\\hp\\OneDrive\\karma enterprises\\AgriSmartAI\\backend\\ml\\model_registry\\yield_prediction_model.joblib",
+  "metrics": {
+    "val_mae": 1.0631,
+    "test_mae": 0.9799,
+    "test_rmse": 2.7858,
+    "test_r2": 0.9278,
+    "train_samples": 13659,
+    "val_samples": 2927,
+    "test_samples": 2928
+  },
+  "trained_at": "2026-12-13T06:37:41.155410+00:00"
+}

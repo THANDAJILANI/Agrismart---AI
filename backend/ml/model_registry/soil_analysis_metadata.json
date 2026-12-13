@@ -1,0 +1,23 @@
+{
+  "version": "v1.0-202612130636",
+  "algorithm": "RandomForestClassifier (Scikit-learn)",
+  "dataset": "Soil Fertility Dataset (soil_fertility.csv)",
+  "model_path": "C:\\Users\\hp\\OneDrive\\karma enterprises\\AgriSmartAI\\backend\\ml\\model_registry\\soil_analysis_model.joblib",
+  "metrics": {
+    "val_accuracy": 0.6,
+    "test_accuracy": 0.7333,
+    "test_weighted_f1": 0.7333,
+    "train_samples": 70,
+    "val_samples": 15,
+    "test_samples": 15,
+    "feature_medians": {
+      "N": 162.0,
+      "P": 10.45,
+      "K": 187.0,
+      "pH": 8.33,
+      "EC": 0.18,
+      "OC": 0.14
+    }
+  },
+  "trained_at": "2026-12-13T06:36:57.563108+00:00"
+}

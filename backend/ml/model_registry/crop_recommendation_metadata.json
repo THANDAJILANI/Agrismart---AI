@@ -1,0 +1,40 @@
+{
+  "version": "v1.0-202612130636",
+  "algorithm": "RandomForestClassifier (Scikit-learn)",
+  "dataset": "Crop Recommendation Dataset (atharvaingle/crop-recommendation-dataset)",
+  "model_path": "C:\\Users\\hp\\OneDrive\\karma enterprises\\AgriSmartAI\\backend\\ml\\model_registry\\crop_recommendation_model.joblib",
+  "metrics": {
+    "val_accuracy": 0.9909,
+    "test_accuracy": 1.0,
+    "test_weighted_f1": 1.0,
+    "num_classes": 22,
+    "classes": [
+      "apple",
+      "banana",
+      "blackgram",
+      "chickpea",
+      "coconut",
+      "coffee",
+      "cotton",
+      "grapes",
+      "jute",
+      "kidneybeans",
+      "lentil",
+      "maize",
+      "mango",
+      "mothbeans",
+      "mungbean",
+      "muskmelon",
+      "orange",
+      "papaya",
+      "pigeonpeas",
+      "pomegranate",
+      "rice",
+      "watermelon"
+    ],
+    "train_samples": 1540,
+    "val_samples": 330,
+    "test_samples": 330
+  },
+  "trained_at": "2026-12-13T06:36:48.265509+00:00"
+}

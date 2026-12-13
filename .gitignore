@@ -1,0 +1,43 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+.venv/
+env/
+ENV/
+.pytest_cache/
+
+# Node / Frontend
+node_modules/
+dist/
+dist-ssr/
+*.local
+
+# Environment & Secrets
+.env
+.env.local
+.env.production
+*.pem
+*.key
+kaggle.json
+
+# ML Datasets & Large Trained Weights (reproducible via training scripts)
+backend/ml/datasets/raw/
+backend/ml/datasets/processed/
+*.h5
+*.keras
+*.pt
+*.pth
+*.onnx
+*.joblib
+*.pkl
+!backend/ml/model_registry/.gitkeep
+
+# Uploads & Logs
+backend/uploads/
+*.log
+.DS_Store
+Thumbs.db

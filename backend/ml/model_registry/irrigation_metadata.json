@@ -1,0 +1,17 @@
+{
+  "version": "v1.0-202612130638",
+  "algorithm": "RandomForest Classifier & Regressor + FAO-56 ETc",
+  "dataset": "Smart Irrigation Scheduling Dataset (irrigation_data.csv)",
+  "model_path": "C:\\Users\\hp\\OneDrive\\karma enterprises\\AgriSmartAI\\backend\\ml\\model_registry\\irrigation_model.joblib",
+  "metrics": {
+    "cls_val_accuracy": 1.0,
+    "cls_test_accuracy": 1.0,
+    "cls_test_f1": 1.0,
+    "reg_test_mae_mm": 0.8783,
+    "reg_test_r2": 0.9937,
+    "train_samples": 140,
+    "val_samples": 30,
+    "test_samples": 30
+  },
+  "trained_at": "2026-12-13T06:38:03.791017+00:00"
+}

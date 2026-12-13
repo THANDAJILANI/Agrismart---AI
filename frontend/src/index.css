@@ -1,0 +1,29 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  }
+}
+
+.agri-card {
+  @apply bg-white rounded-2xl border border-emerald-100/80 shadow-sm transition-all duration-200 hover:shadow-md;
+}
+
+.agri-input {
+  @apply w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-800 placeholder-slate-400 transition focus:border-agri-600 focus:outline-none focus:ring-2 focus:ring-agri-500/20;
+}
+
+.agri-btn-primary {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl bg-agri-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-agri-700 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60;
+}
+
+.agri-btn-secondary {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50/70 px-4 py-2.5 text-sm font-semibold text-agri-800 transition hover:bg-emerald-100 disabled:cursor-not-allowed disabled:opacity-60;
+}
