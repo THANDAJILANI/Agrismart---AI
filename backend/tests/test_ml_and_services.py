@@ -126,5 +126,38 @@ def test_irrigation_ml_and_fao56():
 def test_live_weather_api():
     weather = asyncio.run(fetch_live_weather("Guntur, India"))
     assert "current" in weather
-    assert len(weather["forecast_7day"]) >= 5
-    assert "temperature" in weather["current"]
+    assert "available" in weather
+    if weather["available"]:
+        assert len(weather["forecast_7day"]) >= 5
+        assert "temperature" in weather["current"]
+    else:
+        assert weather["notice"]
+
+
+def test_disease_dataset_layout_supports_plantvillage_and_plantdoc(tmp_path):
+    from ml.disease_detection.train import _resolve_dataset_layout
+
+    # PlantVillage nested wrapper layout
+    pv_root = tmp_path / "pv"
+    for cls in ("Tomato___Early_blight", "Tomato___healthy"):
+        d = pv_root / "PlantVillage" / cls
+        d.mkdir(parents=True)
+        Image.new("RGB", (64, 64), color=(0, 128, 0)).save(d / "sample.jpg")
+
+    tr, val, te, fmt = _resolve_dataset_layout(pv_root)
+    assert "PlantVillage" in fmt
+    assert tr == pv_root / "PlantVillage"
+    assert val is None and te is None
+
+    # PlantDoc train/test layout
+    pd_root = tmp_path / "pd"
+    for split in ("train", "test"):
+        for cls in ("Apple Scab Leaf", "Apple leaf"):
+            d = pd_root / split / cls
+            d.mkdir(parents=True)
+            Image.new("RGB", (64, 64), color=(0, 128, 0)).save(d / "sample.jpg")
+
+    tr2, val2, te2, fmt2 = _resolve_dataset_layout(pd_root)
+    assert "PlantDoc" in fmt2
+    assert tr2 == pd_root / "train"
+    assert te2 == pd_root / "test"

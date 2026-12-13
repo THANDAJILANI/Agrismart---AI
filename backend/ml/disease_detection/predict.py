@@ -1,3 +1,5 @@
+import json
+import logging
 from pathlib import Path
 from typing import Any, Dict, Optional
 import torch
@@ -9,7 +11,11 @@ from ml.disease_detection.knowledge_base import parse_class_details
 from ml.disease_detection.preprocessing import validate_and_preprocess_image
 from ml.utils.registry import ModelNotTrainedError
 
-MODEL_PATH = Path(__file__).resolve().parent / "model" / "disease_mobilenetv2.pt"
+logger = logging.getLogger(__name__)
+
+MODEL_DIR = Path(__file__).resolve().parent / "model"
+MODEL_PATH = MODEL_DIR / "disease_mobilenetv2.pt"
+CLASS_MAPPING_PATH = MODEL_DIR / "class_mapping.json"
 CONFIDENCE_THRESHOLD = 0.55
 
 _CACHED_MODEL: Optional[torch.nn.Module] = None
@@ -22,20 +28,35 @@ _EVAL_TRANSFORM = transforms.Compose([
 ])
 
 
-def load_disease_model() -> None:
+def load_disease_model() -> bool:
     global _CACHED_MODEL, _CACHED_CLASSES, _CACHED_VERSION
-    if not MODEL_PATH.exists():
+    if not MODEL_PATH.exists() or MODEL_PATH.stat().st_size == 0:
         _CACHED_MODEL = None
-        return
+        _CACHED_CLASSES = []
+        logger.warning("Plant disease model artifact not found at %s", MODEL_PATH)
+        return False
+
     ckpt = torch.load(MODEL_PATH, map_location="cpu", weights_only=False)
-    classes = ckpt["class_names"]
+    classes = ckpt.get("class_names") or []
+    if not classes and CLASS_MAPPING_PATH.exists():
+        with open(CLASS_MAPPING_PATH, "r", encoding="utf-8") as f:
+            classes = json.load(f).get("class_names", [])
+
+    if not classes:
+        logger.error("Plant disease checkpoint %s is missing class_names.", MODEL_PATH)
+        _CACHED_MODEL = None
+        return False
+
     model = models.mobilenet_v2(weights=None)
     model.classifier[1] = nn.Linear(model.last_channel, len(classes))
     model.load_state_dict(ckpt["model_state_dict"])
     model.eval()
+
     _CACHED_MODEL = model
     _CACHED_CLASSES = classes
     _CACHED_VERSION = ckpt.get("version", "v1.0")
+    logger.info("Loaded plant disease model %s (%d classes) from %s", _CACHED_VERSION, len(classes), MODEL_PATH)
+    return True
 
 
 def predict_plant_disease(image_bytes: bytes) -> Dict[str, Any]:

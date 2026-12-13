@@ -217,14 +217,21 @@ async def fetch_market_prices(
             records = cached
             data_origin = "cached_mongodb"
             source_label = "Verified MongoDB Cache (Historical AGMARKNET)"
+            dates = sorted({r.get("arrival_date", "") for r in cached if r.get("arrival_date")}, reverse=True)
+            date_summary = f" (arrival dates: {', '.join(dates[:3])})" if dates else ""
             cache_msg = (
-                f" Showing {len(cached)} verified cached MongoDB record(s) with their original arrival dates."
+                f" Showing {len(cached)} verified cached MongoDB record(s) from {source_label}{date_summary}."
             )
             notice = f"{notice}{cache_msg}" if notice else cache_msg.strip()
         else:
             data_origin = "unavailable"
-            empty_msg = " No verified cached records are available in MongoDB for this filter. Fabricated prices are never generated."
-            notice = f"{notice}{empty_msg}" if notice else empty_msg.strip()
+            unavailable_msg = "Government market data is temporarily unavailable. No verified cached prices are available."
+            if api_status == "empty_records":
+                notice = f"{notice} {unavailable_msg}" if notice else unavailable_msg
+            elif api_status == "missing_api_key":
+                notice = f"{notice} {unavailable_msg}" if notice else unavailable_msg
+            else:
+                notice = unavailable_msg if not notice else f"{unavailable_msg} ({last_error_reason or api_status})"
 
     best_market = None
     if records:

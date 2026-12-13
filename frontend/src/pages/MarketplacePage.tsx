@@ -184,8 +184,8 @@ export const MarketplacePage: React.FC = () => {
             </div>
 
             {data.records.length === 0 ? (
-              <p className="py-10 text-center text-sm text-slate-500">
-                No verified live or cached mandi price records are available for your filter.
+              <p className="py-10 text-center text-sm text-slate-600">
+                Government market data is temporarily unavailable. No verified cached prices are available.
               </p>
             ) : (
               <div className="overflow-x-auto">

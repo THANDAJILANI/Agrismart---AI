@@ -100,8 +100,8 @@ export const DashboardPage: React.FC = () => {
     },
     {
       title: 'Weather Conditions',
-      value: weather ? `${weather.current.temperature}°C · ${weather.current.condition}` : 'Unavailable',
-      sub: weather ? `Humidity ${weather.current.humidity}%` : 'Check weather settings',
+      value: weather?.current ? `${weather.current.temperature}°C · ${weather.current.condition}` : 'Unavailable',
+      sub: weather?.current ? `Humidity ${weather.current.humidity}%` : (weather?.notice || 'Temporarily unavailable'),
       icon: CloudSun,
       to: '/weather',
       color: 'bg-sky-50 text-sky-700',
@@ -211,8 +211,13 @@ export const DashboardPage: React.FC = () => {
           </Link>
         </div>
 
-        {weather ? (
+        {weather?.current ? (
           <div className="space-y-4">
+            {weather.notice && (
+              <div className="rounded-xl border border-amber-200 bg-amber-50 px-3.5 py-2 text-xs text-amber-900">
+                {weather.notice}
+              </div>
+            )}
             <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
               <div className="rounded-xl bg-agri-50/70 p-3.5">
                 <div className="flex items-center gap-1.5 text-xs text-slate-600"><Thermometer className="h-4 w-4 text-agri-700" /> Temperature</div>
@@ -248,7 +253,9 @@ export const DashboardPage: React.FC = () => {
             )}
           </div>
         ) : (
-          <p className="text-sm text-slate-500">Configure `WEATHER_API_KEY` or verify location connectivity to view live weather.</p>
+          <p className="text-sm text-slate-500">
+            {weather?.notice || 'Weather data is temporarily unavailable. Please try again in a few minutes.'}
+          </p>
         )}
       </div>
 

@@ -3,8 +3,16 @@
 Run `python -m ml.datasets.download_datasets` from `backend/` to fetch datasets from original public sources.
 
 ## 1. Plant Disease Detection
-- **PlantDoc Dataset**: https://github.com/pratikkayal/PlantDoc-Dataset (CC BY 4.0) — Real field/in-situ agricultural leaf images across 27 classes (`train/` and `test/`).
+- **PlantDoc Dataset**: https://github.com/pratikkayal/PlantDoc-Dataset (CC BY 4.0) — Real field/in-situ agricultural leaf images across 28 classes (`train/` and `test/`).
 - **PlantVillage Dataset**: https://www.kaggle.com/datasets/emmarex/plantdisease (CC0 Public Domain) — 38 crop-disease leaf classes.
+
+### Preparing & Training Plant Disease Detection (PowerShell)
+```powershell
+cd AgriSmartAI\backend
+.\.venv\Scripts\python.exe -m ml.datasets.download_datasets
+.\.venv\Scripts\python.exe -m ml.disease_detection.train --epochs 6 --batch-size 32
+```
+The training script supports both PlantDoc (`train/<class>` + `test/<class>`) and PlantVillage (`<class>/` or `PlantVillage/<class>/` or `color/<class>/`), validates image counts before training, performs leakage-free stratified splitting, saves the model only after passing validation to `ml/disease_detection/model/disease_mobilenetv2.pt` and `ml/disease_detection/model/class_mapping.json`, and saves metrics & confusion matrix to `ml/model_registry/disease_detection_metadata.json` and `ml/model_registry/disease_detection_confusion_matrix.json`.
 
 ## 2. Soil Analysis & Fertility
 - **Soil Fertility Dataset / ICAR Soil Health Card resources**:

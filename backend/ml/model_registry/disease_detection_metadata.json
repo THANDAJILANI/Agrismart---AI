@@ -1,8 +1,10 @@
 {
-  "version": "v1.0-202612130731",
+  "version": "v1.1-202612131340",
   "algorithm": "PyTorch MobileNetV2 Transfer Learning",
-  "dataset": "plant_disease",
+  "dataset": "PlantDoc / Split Layout",
   "model_path": "C:\\Users\\hp\\OneDrive\\karma enterprises\\AgriSmartAI\\backend\\ml\\disease_detection\\model\\disease_mobilenetv2.pt",
+  "class_mapping_path": "C:\\Users\\hp\\OneDrive\\karma enterprises\\AgriSmartAI\\backend\\ml\\disease_detection\\model\\class_mapping.json",
+  "confusion_matrix_path": "C:\\Users\\hp\\OneDrive\\karma enterprises\\AgriSmartAI\\backend\\ml\\model_registry\\disease_detection_confusion_matrix.json",
   "class_names": [
     "Apple Scab Leaf",
     "Apple leaf",
@@ -34,13 +36,46 @@
     "grape leaf black rot"
   ],
   "metrics": {
-    "val_accuracy": 0.6175,
-    "test_accuracy": 0.5763,
-    "test_weighted_f1": 0.5714,
+    "val_accuracy": 0.641,
+    "test_accuracy": 0.5636,
+    "test_weighted_f1": 0.5687,
     "num_classes": 28,
     "train_samples": 1868,
     "val_samples": 468,
-    "test_samples": 236
+    "test_samples": 236,
+    "confusion_matrix_path": "C:\\Users\\hp\\OneDrive\\karma enterprises\\AgriSmartAI\\backend\\ml\\model_registry\\disease_detection_confusion_matrix.json"
   },
-  "trained_at": "2026-12-13T07:31:23.388199+00:00"
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 2.4546,
+      "val_accuracy": 0.5449
+    },
+    {
+      "epoch": 2,
+      "train_loss": 1.4309,
+      "val_accuracy": 0.5556
+    },
+    {
+      "epoch": 3,
+      "train_loss": 1.0382,
+      "val_accuracy": 0.5684
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.8129,
+      "val_accuracy": 0.6239
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.6302,
+      "val_accuracy": 0.641
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.492,
+      "val_accuracy": 0.6132
+    }
+  ],
+  "trained_at": "2026-12-13T13:40:40.427156+00:00"
 }

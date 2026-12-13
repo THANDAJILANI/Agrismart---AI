@@ -72,7 +72,9 @@ describe('MarketplacePage AGMARKNET fallback & manual refresh', () => {
     const refreshBtn = screen.getByRole('button', { name: /Refresh Live Prices/i });
     fireEvent.click(refreshBtn);
 
-    expect(await screen.findByText(/No verified live or cached mandi price records are available/i)).toBeInTheDocument();
+    expect(
+      await screen.findByText(/Government market data is temporarily unavailable\. No verified cached prices are available\./i)
+    ).toBeInTheDocument();
     expect(postSpy).toHaveBeenCalledWith(expect.stringContaining('/api/market-prices/refresh'));
   });
 });

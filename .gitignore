@@ -24,16 +24,21 @@ dist-ssr/
 *.key
 kaggle.json
 
-# ML Datasets & Large Trained Weights (reproducible via training scripts)
+# ML Datasets & Large Temporary Artifacts (reproducible via training scripts)
 backend/ml/datasets/raw/
 backend/ml/datasets/processed/
 *.h5
 *.keras
 *.pt
+*.pt.tmp
 *.pth
 *.onnx
 *.joblib
 *.pkl
+!backend/ml/disease_detection/model/*.pt
+!backend/ml/disease_detection/model/*.json
+!backend/ml/model_registry/*.joblib
+!backend/ml/model_registry/*.json
 !backend/ml/model_registry/.gitkeep
 
 # Uploads & Logs

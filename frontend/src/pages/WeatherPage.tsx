@@ -62,8 +62,13 @@ export const WeatherPage: React.FC = () => {
 
       {loading ? (
         <LoadingState message="Fetching live weather forecast..." />
-      ) : weather ? (
+      ) : weather && weather.current ? (
         <div className="space-y-6">
+          {weather.notice && (
+            <div className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-xs text-amber-900">
+              {weather.notice}
+            </div>
+          )}
           <div className="agri-card p-6">
             <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
               <div>
@@ -157,6 +162,14 @@ export const WeatherPage: React.FC = () => {
               ))}
             </div>
           </div>
+        </div>
+      ) : weather ? (
+        <div className="agri-card p-8 text-center space-y-2">
+          <CloudSun className="h-10 w-10 text-amber-500 mx-auto" />
+          <h3 className="font-display text-lg font-bold text-slate-900">Weather Data Temporarily Unavailable</h3>
+          <p className="text-sm text-slate-600 max-w-md mx-auto">
+            {weather.notice || 'Weather service is temporarily unavailable. Please try again in a few minutes.'}
+          </p>
         </div>
       ) : null}
     </div>

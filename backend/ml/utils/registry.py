@@ -8,6 +8,14 @@ REGISTRY_DIR = ML_ROOT / "model_registry"
 REGISTRY_DIR.mkdir(parents=True, exist_ok=True)
 DATASETS_DIR.mkdir(parents=True, exist_ok=True)
 
+EXPECTED_ARTIFACTS = {
+    "disease_detection": ML_ROOT / "disease_detection" / "model" / "disease_mobilenetv2.pt",
+    "soil_analysis": REGISTRY_DIR / "soil_analysis_model.joblib",
+    "crop_recommendation": REGISTRY_DIR / "crop_recommendation_model.joblib",
+    "yield_prediction": REGISTRY_DIR / "yield_prediction_model.joblib",
+    "irrigation": REGISTRY_DIR / "irrigation_model.joblib",
+}
+
 
 class ModelNotTrainedError(RuntimeError):
     """Raised when an ML prediction is requested before its trained model artifact exists."""
@@ -29,26 +37,24 @@ def load_model_metadata(module_name: str) -> Optional[Dict[str, Any]]:
 
 
 def get_registry_status() -> Dict[str, Any]:
-    modules = [
-        "disease_detection",
-        "soil_analysis",
-        "crop_recommendation",
-        "yield_prediction",
-        "irrigation",
-    ]
     status_map: Dict[str, Any] = {}
-    for mod in modules:
+    for mod, artifact_path in EXPECTED_ARTIFACTS.items():
         meta = load_model_metadata(mod)
-        if meta is None:
+        artifact_exists = artifact_path.exists() and artifact_path.stat().st_size > 0
+        if meta is None or not artifact_exists:
             status_map[mod] = {
                 "loaded": False,
                 "status": "not_trained",
+                "artifact_exists": artifact_exists,
+                "artifact_path": str(artifact_path),
                 "message": f"Model artifact for '{mod}' not found. Run ml/{mod}/train.py to train on real dataset.",
             }
         else:
             status_map[mod] = {
                 "loaded": True,
                 "status": "ready",
+                "artifact_exists": True,
+                "artifact_path": str(artifact_path),
                 "version": meta.get("version"),
                 "algorithm": meta.get("algorithm"),
                 "dataset": meta.get("dataset"),

@@ -260,12 +260,21 @@ async def irrigation_recommend(
         loc = payload.location or current_user.get("farm_location") or f"{current_user.get('district', '')}, {current_user.get('state', '')}"
         try:
             live = await fetch_live_weather(loc, db=db, user_id=current_user["_id"])
-            temp = live["current"]["temperature"]
-            hum = live["current"]["humidity"]
-            rain_fc = live["forecast_7day"][0]["rainfall_mm"] if live.get("forecast_7day") else live["current"]["rainfall_mm"]
-            weather_cond = live["current"]["description"]
-            weather_used = {"location": live["location"], "provider": live["provider"], "synced_temp": temp, "synced_rain_mm": rain_fc}
-        except HTTPException:
+            if live.get("available") and live.get("current"):
+                temp = live["current"]["temperature"]
+                hum = live["current"]["humidity"]
+                rain_fc = live["forecast_7day"][0]["rainfall_mm"] if live.get("forecast_7day") else live["current"]["rainfall_mm"]
+                weather_cond = live["current"]["description"]
+                weather_used = {
+                    "location": live["location"],
+                    "provider": live["provider"],
+                    "synced_temp": temp,
+                    "synced_rain_mm": rain_fc,
+                    "is_cached": live.get("is_cached", False),
+                }
+            else:
+                weather_used = {"fallback": live.get("notice") or "Used user-supplied weather inputs (live API unavailable)"}
+        except Exception:
             weather_used = {"fallback": "Used user-supplied weather inputs (live API unreachable)"}
 
     try:

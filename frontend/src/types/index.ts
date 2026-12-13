@@ -148,9 +148,13 @@ export interface WeatherForecastDay {
 }
 
 export interface WeatherResponse {
+  available?: boolean;
   location: string;
   provider: string;
   fetched_at: string;
+  is_cached?: boolean;
+  is_stale?: boolean;
+  notice?: string | null;
   current: {
     temperature: number;
     humidity: number;
@@ -158,7 +162,7 @@ export interface WeatherResponse {
     wind_speed: number;
     condition: string;
     description: string;
-  };
+  } | null;
   forecast_7day: WeatherForecastDay[];
   alerts: Array<{ type: string; severity: string; message: string }>;
   crop_advisory: string[];
